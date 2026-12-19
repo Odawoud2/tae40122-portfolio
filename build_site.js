@@ -67,6 +67,7 @@ nav .brand{font-family:Fraunces,serif;font-weight:700;margin-right:auto}nav a{te
 .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal);margin:0 0 10px}
 .btn{display:inline-flex;gap:8px;align-items:center;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 16px;font-size:14px}.hero .btn.ghost{color:#fff;border-color:#ffffff55}
+.upd{margin:12px 0 0;font-size:13px;color:#b9c1d6;position:relative;z-index:1}
 .stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;position:relative;z-index:1}.stats b{display:block;font-family:Fraunces,serif;font-size:34px}.stats span{color:#b9c1d6;font-size:14px}
 .notice{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:18px 22px;margin:-28px auto 0;position:relative;z-index:2;max-width:1072px;box-shadow:0 10px 30px #14213d14}
 section.block{padding:84px 0}section.block h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}.muted{color:var(--muted)}
@@ -127,7 +128,9 @@ footer{background:var(--ink);color:#b9c1d6;padding:40px 0 140px;font-size:14px}f
 <h1>Osama Dawoud: Professional e-Portfolio</h1>
 <p class="lead">Evidence, recordings and reflections from my year completing TAE40122, from designing a training package to delivering and assessing project management training face to face, in the workplace and online.</p>
 <a class="btn" href="${U.root}" target="_blank" rel="noopener">Open the full portfolio folder ↗</a>
-<a class="btn ghost" href="${U.pdf}" target="_blank" rel="noopener" style="margin-left:10px">Portfolio document (PDF) ↗</a>
+<a class="btn ghost" href="${U.pdf}" target="_blank" rel="noopener" style="margin-left:10px">Portfolio document: PDF ↗</a>
+<a class="btn ghost" href="https://studentbhtafeedu-my.sharepoint.com/:w:/g/personal/s10186097_student_bhtafe_edu_au/IQBROaJq_1zjSYiwr_MbRT82AT_5bPnUPcZnzFbNNGSMHbY" target="_blank" rel="noopener" style="margin-left:10px">Word ↗</a>
+<p class="upd">Portfolio document last updated 19 December 2026</p>
 <div class="stats"><div><b>12</b><span>units of competency</span></div><div><b>5 + 2</b><span>clusters and stand-alone units</span></div><div><b>93</b><span>submitted evidence files</span></div><div><b>9</b><span>recorded sessions</span></div><div><b>110+</b><span>course resources organised</span></div></div>
 </div></header>
 
