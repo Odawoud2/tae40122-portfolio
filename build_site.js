@@ -66,6 +66,10 @@ nav .brand{font-family:Fraunces,serif;font-weight:700;margin-right:auto}nav a{te
 .stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;position:relative;z-index:1}.stats b{display:block;font-family:Fraunces,serif;font-size:34px}.stats span{color:#b9c1d6;font-size:14px}
 .notice{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:18px 22px;margin:-28px auto 0;position:relative;z-index:2;max-width:1072px;box-shadow:0 10px 30px #14213d14}
 section.block{padding:84px 0}section.block h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;width:min(880px,calc(100% - 32px));display:flex;gap:14px;align-items:flex-start;background:#b42318;color:#fff;border-radius:14px;padding:16px 18px 16px 22px;box-shadow:0 16px 40px #14213d40}
+.toast[hidden]{display:none}.toast p{margin:0;font-size:14.5px;line-height:1.55}.toast button{all:unset;cursor:pointer;font-size:24px;line-height:1;padding:0 4px;opacity:.9}.toast button:hover{opacity:1}
+.intro{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}.intro-body p{margin:0 0 16px;font-size:16.5px}
+@media(max-width:800px){.intro{grid-template-columns:1fr;gap:16px}}
 .vg{margin-top:44px}.vg h3{font-size:24px}.small{font-size:14px;margin:6px 0 0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:20px}
 .vc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -89,10 +93,10 @@ ul.ev strong{display:block;font-size:15px;font-weight:600}ul.ev small{color:var(
 .fig{margin:24px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.fig img{display:block;width:100%;height:auto}.fig figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}.fig figcaption strong{color:var(--ink)}
 .refls{margin-top:18px}details.refl{border-top:1px solid var(--line);padding:12px 0}details.refl summary{cursor:pointer;font-weight:600;color:var(--teal)}details.refl p{font-size:15px;margin:10px 0 0;max-width:820px}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}.res a{text-decoration:none;color:inherit}.res .card:hover{border-color:var(--teal)}
-footer{background:var(--ink);color:#b9c1d6;padding:40px 0;font-size:14px}footer a{color:#fff}
+footer{background:var(--ink);color:#b9c1d6;padding:40px 0 140px;font-size:14px}footer a{color:#fff}
 @media(max-width:640px){.phil{grid-template-columns:1fr}.cl-head{flex-wrap:wrap}.notice{margin:16px}}
 </style></head><body>
-<nav><div class="wrap"><span class="brand">O. Dawoud · TAE40122</span><a href="#philosophy">Philosophy</a><a href="#clusters">Clusters</a><a href="#teaching">Session recordings</a><a href="#resources">Resources</a></div></nav>
+<nav><div class="wrap"><span class="brand">O. Dawoud · TAE40122</span><a href="#about">About</a><a href="#philosophy">Philosophy</a><a href="#clusters">Clusters</a><a href="#teaching">Session recordings</a><a href="#resources">Resources</a></div></nav>
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Certificate IV in Training and Assessment · Box Hill Institute · 2026</p>
 <h1>Osama Dawoud: Professional e-Portfolio</h1>
@@ -101,7 +105,15 @@ footer{background:var(--ink);color:#b9c1d6;padding:40px 0;font-size:14px}footer 
 <a class="btn ghost" href="${U.pdf}" target="_blank" rel="noopener" style="margin-left:10px">Portfolio document (PDF) ↗</a>
 <div class="stats"><div><b>12</b><span>units of competency</span></div><div><b>5 + 2</b><span>clusters and stand-alone units</span></div><div><b>93</b><span>submitted evidence files</span></div><div><b>9</b><span>recorded sessions</span></div><div><b>110+</b><span>course resources organised</span></div></div>
 </div></header>
-<div class="notice wrap"><strong>About access.</strong> This page is public, but the evidence and recordings open in my Box Hill Institute OneDrive and Teams and need a Box Hill sign-in. I have kept them inside the institute because they contain the names, work and images of the learners who took part in my sessions.</div>
+
+
+<section class="block" id="about"><div class="wrap intro">
+<div><p class="eyebrow">Introduction</p><h2>About me and this portfolio</h2></div>
+<div class="intro-body">
+<p>I am a civil engineer and project manager, and I lead the Master of Project Management at CQUniversity as Head of Course. I hold a PhD in Engineering from the University of Cambridge and the PMP, PMI-ACP and PMI-CPMAI certifications, and my industry work has included humanitarian projects, digital transformation and the set-up of digital asset management systems. In 2026 I completed the TAE40122 Certificate IV in Training and Assessment with Box Hill Institute, so that my teaching of project management is grounded in the competency-based methods and standards of the VET sector.</p>
+<p>During the year I designed training for units from BSB40920 Certificate IV in Project Management Practice, delivered sessions face to face, one to one in a workplace and online on Microsoft Teams, assessed candidates including through recognition of prior learning, and took part in assessment validation.</p>
+<p>This portfolio is the Professional Portfolio task for Cluster 1 (TAEPDD401 and BSBPEF301). Its purpose is to show how I developed as a VET practitioner across the whole qualification, by bringing together the evidence I submitted and my reflections on it. It is arranged in four parts: my VET Trainer Philosophy; the clusters and stand-alone units, each with its evidence and reflections; recordings of my sessions; and a library of course resources and teaching materials I created.</p>
+</div></div></section>
 
 <section class="block sand" id="philosophy"><div class="wrap">
 <p class="eyebrow">Cluster 1 reflection</p><h2>My VET Trainer Philosophy</h2>
@@ -125,8 +137,11 @@ ${videoSection.replace('class="block"', 'class="block sand"')}
 <a class="card" href="${U.rec}" target="_blank" rel="noopener"><h3>Recordings folder ↗</h3><p>All nine session recordings in one folder.</p></a>
 </div></div></section>
 <footer><div class="wrap">Osama Dawoud · Student s10186097 · TAE40122 Certificate IV in Training and Assessment, Box Hill Institute, 2026. Evidence links and recordings require a Box Hill Institute account.</div></footer>
+<div class="toast" id="access" role="region" aria-label="Access notice"><p><strong>About access.</strong> This page is public; however, the evidence and recordings are stored in the Box Hill Institute OneDrive and Teams, and a Box Hill sign-in is required to open them. They have been kept within the institute because the names, work and images of the learners who took part in the sessions are contained in them.</p><button id="accessx" aria-label="Close access notice">×</button></div>
 <dialog class="lb" id="lb"><div class="bar"><strong id="lbt"></strong><a id="lbo" href="#" target="_blank" rel="noopener">Open in OneDrive ↗</a><button id="lbx" aria-label="Close">×</button></div><div class="frame"><iframe id="lbf" title="Session recording" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p>Sign in with your Box Hill Institute account to watch. If the player does not load, your browser may be blocking sign-in inside the page: use "Open in OneDrive".</p></dialog>
 <script>
+const ac=document.getElementById('access');try{if(sessionStorage.getItem('accessClosed'))ac.hidden=true;}catch(e){}
+document.getElementById('accessx').onclick=()=>{ac.hidden=true;try{sessionStorage.setItem('accessClosed','1');}catch(e){}};
 const lb=document.getElementById('lb'),f=document.getElementById('lbf');
 document.querySelectorAll('.vc').forEach(b=>b.addEventListener('click',()=>{document.getElementById('lbt').textContent=b.dataset.title;document.getElementById('lbo').href=b.dataset.link;f.src=b.dataset.embed;if(lb.showModal)lb.showModal();else window.open(b.dataset.link,'_blank');}));
 const close=()=>{lb.close();f.src='about:blank';};document.getElementById('lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close();});lb.addEventListener('cancel',()=>{f.src='about:blank';});
