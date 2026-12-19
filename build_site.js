@@ -29,6 +29,8 @@ const short = { c1: 'Cluster 1', d411: 'Stand-alone unit', c2: 'Cluster 2', d311
 const linkLabel = u => /youtube|:v:/.test(u) ? 'Watch' : /sites\//.test(u) ? 'Teams site' : 'Open';
 const refl = rs => rs.map(r => `<details class="refl"><summary>${esc(r.q)}</summary>${r.a.map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('');
 
+const navLabel = { c1: ['Cluster 1', 'Work effectively in VET'], d411: ['TAEDES411', 'Training products'], c2: ['Cluster 2', 'Design and foundation skills'], d311: ['TAEDEL311', 'Work skill instruction'], c3: ['Cluster 3', 'Facilitate learning'], c4: ['Cluster 4', 'Assessment and validation'], c5: ['Cluster 5', 'Online delivery'] };
+const sideNav = `<nav class="side" aria-label="Clusters and units"><p class="side-h">Clusters and units</p><ol>${d.sections.map((s, i) => `<li><a href="#${s.id}" data-id="${s.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><b>${navLabel[s.id][0]}</b><small>${navLabel[s.id][1]}</small></span></a></li>`).join('')}</ol><a class="side-rec" href="#teaching">Session recordings ↓</a></nav>`;
 const sections = d.sections.map((s, i) => `
 <section class="cluster" id="${s.id}">
   <div class="cl-head">
@@ -70,6 +72,15 @@ section.block{padding:84px 0}section.block h2{font-size:clamp(30px,4vw,42px);mar
 .toast[hidden]{display:none}.toast p{margin:0;font-size:14.5px;line-height:1.55}.toast button{all:unset;cursor:pointer;font-size:24px;line-height:1;padding:0 4px;opacity:.9}.toast button:hover{opacity:1}
 .intro{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}.intro-body p{margin:0 0 16px;font-size:16.5px}
 @media(max-width:800px){.intro{grid-template-columns:1fr;gap:16px}}
+.cl-layout{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:start;margin-top:8px}.cl-main>.cluster:first-child{margin-top:18px}
+.side{position:sticky;top:80px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 10px 12px}
+.side-h{margin:0 10px 8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.side ol{list-style:none;margin:0;padding:0}.side li a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);border-left:3px solid transparent}
+.side li a:hover{background:var(--sand)}.side li a.on{background:#eef6f7;border-left-color:var(--teal)}
+.side .n{font-family:Fraunces,serif;color:var(--gold);font-size:15px;line-height:1.3;min-width:20px}.side b{display:block;font-size:14px;font-weight:600}.side small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.side-rec{display:block;margin:10px 10px 2px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;text-decoration:none}
+.cluster{scroll-margin-top:84px}
+@media(max-width:900px){.cl-layout{display:block}.side{top:60px;z-index:4;margin:16px -24px 0;border-radius:0;border-left:0;border-right:0;padding:8px 12px;overflow-x:auto}.side-h,.side-rec,.side small{display:none}.side ol{display:flex;gap:6px}.side li a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.side li a.on{border-bottom-color:var(--teal)}}
 .vg{margin-top:44px}.vg h3{font-size:24px}.small{font-size:14px;margin:6px 0 0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:20px}
 .vc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -123,7 +134,7 @@ footer{background:var(--ink);color:#b9c1d6;padding:40px 0 140px;font-size:14px}f
 <section class="block" id="clusters"><div class="wrap">
 <p class="eyebrow">Evidence and reflection</p><h2>Clusters and units</h2>
 <p class="muted">TAE40122 has 12 units of competency, 6 core and 6 elective. My program delivered them as five clusters of two units each and two stand-alone units. Each card links to the final files I submitted on StudentWeb, filed by assessment task. Open a reflection to read it.</p>
-${sections}
+<div class="cl-layout">${sideNav}<div class="cl-main">${sections}</div></div>
 </div></section>
 
 ${videoSection.replace('class="block"', 'class="block sand"')}
@@ -140,6 +151,9 @@ ${videoSection.replace('class="block"', 'class="block sand"')}
 <div class="toast" id="access" role="region" aria-label="Access notice"><p><strong>About access.</strong> This page is public; however, the evidence and recordings are stored in the Box Hill Institute OneDrive and Teams, and a Box Hill sign-in is required to open them. They have been kept within the institute because the names, work and images of the learners who took part in the sessions are contained in them.</p><button id="accessx" aria-label="Close access notice">×</button></div>
 <dialog class="lb" id="lb"><div class="bar"><strong id="lbt"></strong><a id="lbo" href="#" target="_blank" rel="noopener">Open in OneDrive ↗</a><button id="lbx" aria-label="Close">×</button></div><div class="frame"><iframe id="lbf" title="Session recording" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p>Sign in with your Box Hill Institute account to watch. If the player does not load, your browser may be blocking sign-in inside the page: use "Open in OneDrive".</p></dialog>
 <script>
+const links=[...document.querySelectorAll('.side a[data-id]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.id===e.target.id));}});},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.cluster').forEach(c=>io.observe(c));
 const ac=document.getElementById('access');try{if(sessionStorage.getItem('accessClosed'))ac.hidden=true;}catch(e){}
 document.getElementById('accessx').onclick=()=>{ac.hidden=true;try{sessionStorage.setItem('accessClosed','1');}catch(e){}};
 const lb=document.getElementById('lb'),f=document.getElementById('lbf');
