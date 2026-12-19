@@ -6,24 +6,25 @@ const U = d.u;
 const TH = require('./thumbs.js');
 const EMBED = id => `https://studentbhtafeedu-my.sharepoint.com/personal/s10186097_student_bhtafe_edu_au/_layouts/15/embed.aspx?UniqueId=${id}&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create`;
 const gallery = [
-  { h: 'Group delivery', sub: 'BSBPMG420 Apply project scope management techniques · Cluster 3 (TAEDEL411/412), Session 1 also used for Cluster 2 (TAELLN422)', items: [
+  { h: 'Group delivery', unit: { code: 'BSBPMG420', name: 'Apply project scope management techniques', qual: 'BSB40920 Certificate IV in Project Management Practice (core unit)', desc: 'The skills and knowledge to contribute to a project\'s scope by helping to identify its objectives, deliverables, constraints, assumptions and outcomes, for people who support project managers and team members.', tae: 'Delivered for Cluster 3 (TAEDEL411/412); Session 1 also used for Cluster 2 (TAELLN422)' }, items: [
     ['vg1', 'tor', 'Group Session 1', 'Reviewing the terms of reference and identifying scope elements'],
     ['vg2', 'charter', 'Group Session 2', 'Drafting the Project Charter as a team'],
     ['vg3', 'governance', 'Group Session 3', 'Governance workflow, PMO feedback and authorisation'] ] },
-  { h: 'Individual delivery in the workplace', sub: 'Work skill instruction for a new project coordinator · TAEDEL311 and Cluster 3 (TAEDEL412)', items: [
-    ['vi1', 'wbs', 'Individual Session 1', 'Preparing a Work Breakdown Structure (TAEDEL311)'],
-    ['vi2', 'schedule', 'Individual Session 2', 'Preparing a time schedule: durations, Gantt chart and project calendar (TAEDEL311)'],
-    ['vi3', 'workplace', 'Individual Session 3', 'Workplace-based learning session, 17 August 2026 (TAEDEL412)'] ] },
-  { h: 'Online delivery on Microsoft Teams', sub: 'BSBPMG531 Manage project time · Cluster 5 (TAEDEL405/TAEASS404)', items: [
+  { h: 'Individual delivery in the workplace', unit: { code: 'BSBPMG421', name: 'Apply project time management techniques', qual: 'BSB40920 Certificate IV in Project Management Practice (core unit)', desc: 'The skills and knowledge to assist with project scheduling, apply and monitor the agreed schedule, and evaluate how well time was managed, for project practitioners in a support role.', tae: 'Delivered for TAEDEL311 (Sessions 1 and 2) and Cluster 3, TAEDEL412 (Session 3)' }, items: [
+    ['vi1', 'wbs', 'Individual Session 1', 'Preparing a Work Breakdown Structure'],
+    ['vi2', 'schedule', 'Individual Session 2', 'Preparing a time schedule: durations, Gantt chart and project calendar'],
+    ['vi3', 'workplace', 'Individual Session 3', 'Workplace-based learning session, 17 August 2026'] ] },
+  { h: 'Online delivery on Microsoft Teams', unit: { code: 'BSBPMG531', name: 'Manage project time', qual: 'Diploma-level project management unit', desc: 'The skills and knowledge to manage time during projects: determining the project schedule, implementing and monitoring it, and assessing time management outcomes, for people who manage and lead projects.', tae: 'Delivered and assessed online for Cluster 5 (TAEDEL405/TAEASS404)' }, items: [
     ['rec1', 'knowledge', 'Online Session 1', 'Session 1 and knowledge questions, 8 December 2026'],
     ['rec2', 'baseline', 'Baseline review', 'Baseline review assessment, 8 December 2026'],
     ['rec3', 'change', 'Online Session 2', 'Responding to a schedule change, 10 December 2026'] ] },
 ];
+const ucard = u => `<aside class="unit"><p class="u-eye">Unit delivered</p><p class="u-code">${u.code}</p><h4>${esc(u.name)}</h4><p class="u-desc">${esc(u.desc)}</p><dl><dt>Qualification</dt><dd>${esc(u.qual)}</dd><dt>In my TAE40122</dt><dd>${esc(u.tae)}</dd></dl></aside>`;
 const vcard = ([k, th, t, d]) => `<button class="vc" data-embed="${esc(EMBED(U.ids[k]))}" data-link="${U[k]}" data-title="${esc(t + ': ' + d)}"><span class="th">${TH[th]}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="lock">Box Hill sign-in</span></span><span class="vt"><strong>${esc(t)}</strong><span>${esc(d)}</span></span></button>`;
 const videoSection = `<section class="block" id="teaching"><div class="wrap">
 <p class="eyebrow">Teaching in action</p><h2>Session recordings</h2>
 <p class="muted">Nine recorded sessions from face-to-face, workplace and online delivery. The recordings are stored in my Box Hill OneDrive and play only for people signed in with a Box Hill Institute account, to protect the privacy of my learners.</p>
-${gallery.map(g => `<div class="vg"><h3>${esc(g.h)}</h3><p class="muted small">${esc(g.sub)}</p><div class="vids">${g.items.map(vcard).join('')}</div></div>`).join('')}
+${gallery.map(g => `<div class="vg"><h3>${esc(g.h)}</h3><div class="vg-row">${ucard(g.unit)}<div class="vids">${g.items.map(vcard).join('')}</div></div></div>`).join('')}
 </div></section>`;
 const short = { c1: 'Cluster 1', d411: 'Stand-alone unit', c2: 'Cluster 2', d311: 'Stand-alone unit', c3: 'Cluster 3', c4: 'Cluster 4', c5: 'Cluster 5' };
 const linkLabel = u => /youtube|:v:/.test(u) ? 'Watch' : /sites\//.test(u) ? 'Teams site' : 'Open';
@@ -81,6 +82,15 @@ section.block{padding:84px 0}section.block h2{font-size:clamp(30px,4vw,42px);mar
 .side-rec{display:block;margin:10px 10px 2px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;text-decoration:none}
 .cluster{scroll-margin-top:84px}
 @media(max-width:900px){.cl-layout{display:block}.side{top:60px;z-index:4;margin:16px -24px 0;border-radius:0;border-left:0;border-right:0;padding:8px 12px;overflow-x:auto}.side-h,.side-rec,.side small{display:none}.side ol{display:flex;gap:6px}.side li a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.side li a.on{border-bottom-color:var(--teal)}}
+.vg-row{display:grid;grid-template-columns:290px 1fr;gap:22px;margin-top:18px;align-items:stretch}.vg-row .vids{margin-top:0;align-items:start;align-content:center;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.unit{background:var(--ink);color:#fff;border-radius:16px;padding:24px 22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.unit:before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--teal),transparent 70%);opacity:.5}
+.u-eye{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);position:relative}
+.u-code{margin:0;font-family:Fraunces,serif;font-size:32px;font-weight:700;letter-spacing:.02em;position:relative}
+.unit h4{font-family:Fraunces,serif;font-size:19px;font-weight:500;margin:4px 0 12px;line-height:1.25;color:#e9edf6;position:relative}
+.u-desc{margin:0 0 16px;font-size:14px;line-height:1.55;color:#c9d0e0}
+.unit dl{margin:auto 0 0;font-size:12.5px;border-top:1px solid #ffffff26;padding-top:12px}.unit dt{color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}.unit dd{margin:2px 0 10px;color:#e9edf6}
+@media(max-width:900px){.vg-row{grid-template-columns:1fr}}
 .vg{margin-top:44px}.vg h3{font-size:24px}.small{font-size:14px;margin:6px 0 0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:20px}
 .vc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
