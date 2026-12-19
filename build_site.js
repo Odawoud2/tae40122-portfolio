@@ -25,7 +25,7 @@ const videoSection = `<section class="block" id="teaching"><div class="wrap">
 <p class="muted">Nine recorded sessions from face-to-face, workplace and online delivery. The recordings are stored in my Box Hill OneDrive and play only for people signed in with a Box Hill Institute account, to protect the privacy of my learners.</p>
 ${gallery.map(g => `<div class="vg"><h3>${esc(g.h)}</h3><p class="muted small">${esc(g.sub)}</p><div class="vids">${g.items.map(vcard).join('')}</div></div>`).join('')}
 </div></section>`;
-const short = { c1: 'Cluster 1', d411: 'TAEDES411', c2: 'Cluster 2', d311: 'TAEDEL311', c3: 'Cluster 3', c4: 'Cluster 4', c5: 'Cluster 5' };
+const short = { c1: 'Cluster 1', d411: 'Stand-alone unit', c2: 'Cluster 2', d311: 'Stand-alone unit', c3: 'Cluster 3', c4: 'Cluster 4', c5: 'Cluster 5' };
 const linkLabel = u => /youtube|:v:/.test(u) ? 'Watch' : /sites\//.test(u) ? 'Teams site' : 'Open';
 const refl = rs => rs.map(r => `<details class="refl"><summary>${esc(r.q)}</summary>${r.a.map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('');
 
@@ -33,7 +33,7 @@ const sections = d.sections.map((s, i) => `
 <section class="cluster" id="${s.id}">
   <div class="cl-head">
     <span class="cl-num">${String(i + 1).padStart(2, '0')}</span>
-    <div><p class="eyebrow">${esc(short[s.id])}</p><h3>${esc(s.title.replace(/^Cluster \d: /, ''))}</h3><p class="units">${esc(s.units.replace(/ \| /g, ' · '))}</p></div>
+    <div><p class="eyebrow">${esc(short[s.id])}</p><h3>${esc(s.title.replace(/^(Cluster \d|Stand-alone unit): /, ''))}</h3><p class="units">${esc(s.units.replace(/ \| /g, ' · '))}</p></div>
     <a class="btn ghost" href="${s.folder}" target="_blank" rel="noopener">Evidence folder <span aria-hidden="true">↗</span></a>
   </div>
   <ul class="ev">${s.evidence.map(([e, f, u]) => `<li><div><strong>${esc(e)}</strong><small>${esc(f)}</small></div><a href="${u}" target="_blank" rel="noopener">${linkLabel(u)} ↗</a></li>`).join('')}</ul>
@@ -99,7 +99,7 @@ footer{background:var(--ink);color:#b9c1d6;padding:40px 0;font-size:14px}footer 
 <p class="lead">Evidence, recordings and reflections from my year completing TAE40122, from designing a training package to delivering and assessing project management training face to face, in the workplace and online.</p>
 <a class="btn" href="${U.root}" target="_blank" rel="noopener">Open the full portfolio folder ↗</a>
 <a class="btn ghost" href="${U.pdf}" target="_blank" rel="noopener" style="margin-left:10px">Portfolio document (PDF) ↗</a>
-<div class="stats"><div><b>7</b><span>units and clusters</span></div><div><b>93</b><span>submitted evidence files</span></div><div><b>9</b><span>recorded sessions</span></div><div><b>110+</b><span>course resources organised</span></div></div>
+<div class="stats"><div><b>12</b><span>units of competency</span></div><div><b>5 + 2</b><span>clusters and stand-alone units</span></div><div><b>93</b><span>submitted evidence files</span></div><div><b>9</b><span>recorded sessions</span></div><div><b>110+</b><span>course resources organised</span></div></div>
 </div></header>
 <div class="notice wrap"><strong>About access.</strong> This page is public, but the evidence and recordings open in my Box Hill Institute OneDrive and Teams and need a Box Hill sign-in. I have kept them inside the institute because they contain the names, work and images of the learners who took part in my sessions.</div>
 
@@ -110,7 +110,7 @@ footer{background:var(--ink);color:#b9c1d6;padding:40px 0;font-size:14px}footer 
 
 <section class="block" id="clusters"><div class="wrap">
 <p class="eyebrow">Evidence and reflection</p><h2>Clusters and units</h2>
-<p class="muted">Each card links to the final files I submitted on StudentWeb, filed by assessment task. Open a reflection to read it.</p>
+<p class="muted">TAE40122 has 12 units of competency, 6 core and 6 elective. My program delivered them as five clusters of two units each and two stand-alone units. Each card links to the final files I submitted on StudentWeb, filed by assessment task. Open a reflection to read it.</p>
 ${sections}
 </div></section>
 
