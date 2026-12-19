@@ -1,0 +1,136 @@
+// Builds index.html for the public TAE40122 e-portfolio from data.json
+const fs = require('fs');
+const d = JSON.parse(fs.readFileSync(__dirname + '/data.json', 'utf8'));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const U = d.u;
+const TH = require('./thumbs.js');
+const EMBED = id => `https://studentbhtafeedu-my.sharepoint.com/personal/s10186097_student_bhtafe_edu_au/_layouts/15/embed.aspx?UniqueId=${id}&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create`;
+const gallery = [
+  { h: 'Group delivery', sub: 'BSBPMG420 Apply project scope management techniques · Cluster 3 (TAEDEL411/412), Session 1 also used for Cluster 2 (TAELLN422)', items: [
+    ['vg1', 'tor', 'Group Session 1', 'Reviewing the terms of reference and identifying scope elements'],
+    ['vg2', 'charter', 'Group Session 2', 'Drafting the Project Charter as a team'],
+    ['vg3', 'governance', 'Group Session 3', 'Governance workflow, PMO feedback and authorisation'] ] },
+  { h: 'Individual delivery in the workplace', sub: 'Work skill instruction for a new project coordinator · TAEDEL311 and Cluster 3 (TAEDEL412)', items: [
+    ['vi1', 'wbs', 'Individual Session 1', 'Preparing a Work Breakdown Structure (TAEDEL311)'],
+    ['vi2', 'schedule', 'Individual Session 2', 'Preparing a time schedule: durations, Gantt chart and project calendar (TAEDEL311)'],
+    ['vi3', 'workplace', 'Individual Session 3', 'Workplace-based learning session, 17 August 2026 (TAEDEL412)'] ] },
+  { h: 'Online delivery on Microsoft Teams', sub: 'BSBPMG531 Manage project time · Cluster 5 (TAEDEL405/TAEASS404)', items: [
+    ['rec1', 'knowledge', 'Online Session 1', 'Session 1 and knowledge questions, 8 December 2026'],
+    ['rec2', 'baseline', 'Baseline review', 'Baseline review assessment, 8 December 2026'],
+    ['rec3', 'change', 'Online Session 2', 'Responding to a schedule change, 10 December 2026'] ] },
+];
+const vcard = ([k, th, t, d]) => `<button class="vc" data-embed="${esc(EMBED(U.ids[k]))}" data-link="${U[k]}" data-title="${esc(t + ': ' + d)}"><span class="th">${TH[th]}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="lock">Box Hill sign-in</span></span><span class="vt"><strong>${esc(t)}</strong><span>${esc(d)}</span></span></button>`;
+const videoSection = `<section class="block" id="teaching"><div class="wrap">
+<p class="eyebrow">Teaching in action</p><h2>Session recordings</h2>
+<p class="muted">Nine recorded sessions from face-to-face, workplace and online delivery. The recordings are stored in my Box Hill OneDrive and play only for people signed in with a Box Hill Institute account, to protect the privacy of my learners.</p>
+${gallery.map(g => `<div class="vg"><h3>${esc(g.h)}</h3><p class="muted small">${esc(g.sub)}</p><div class="vids">${g.items.map(vcard).join('')}</div></div>`).join('')}
+</div></section>`;
+const short = { c1: 'Cluster 1', d411: 'TAEDES411', c2: 'Cluster 2', d311: 'TAEDEL311', c3: 'Cluster 3', c4: 'Cluster 4', c5: 'Cluster 5' };
+const linkLabel = u => /youtube|:v:/.test(u) ? 'Watch' : /sites\//.test(u) ? 'Teams site' : 'Open';
+const refl = rs => rs.map(r => `<details class="refl"><summary>${esc(r.q)}</summary>${r.a.map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('');
+
+const sections = d.sections.map((s, i) => `
+<section class="cluster" id="${s.id}">
+  <div class="cl-head">
+    <span class="cl-num">${String(i + 1).padStart(2, '0')}</span>
+    <div><p class="eyebrow">${esc(short[s.id])}</p><h3>${esc(s.title.replace(/^Cluster \d: /, ''))}</h3><p class="units">${esc(s.units.replace(/ \| /g, ' · '))}</p></div>
+    <a class="btn ghost" href="${s.folder}" target="_blank" rel="noopener">Evidence folder <span aria-hidden="true">↗</span></a>
+  </div>
+  <ul class="ev">${s.evidence.map(([e, f, u]) => `<li><div><strong>${esc(e)}</strong><small>${esc(f)}</small></div><a href="${u}" target="_blank" rel="noopener">${linkLabel(u)} ↗</a></li>`).join('')}</ul>
+  ${s.id === 'c1' ? `<figure class="fig"><a href="assets/vet-landscape.jpg" target="_blank" rel="noopener"><img src="assets/vet-landscape.jpg" alt="The VET landscape for a project management practitioner: the VET learner at the centre, surrounded by trainers and assessors, training providers, workplaces and employers, clients and stakeholders, regulators, industry bodies, government and policy, technology and tools, and society and environment" loading="lazy" width="1600" height="900"></a><figcaption><strong>E1.3 VET Landscape activity.</strong> My map of the VET landscape for a project management practitioner, with the learner at the centre and the people, organisations and systems that shape their training around them. Select the image to enlarge it.</figcaption></figure>` : ''}
+  <div class="refls">${s.reflections === 'philosophy' ? `<p class="muted">Reflections for this cluster are my <a href="#philosophy">VET Trainer Philosophy</a> answers.</p>` : refl(s.reflections)}</div>
+</section>`).join('');
+
+const html = `<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osama Dawoud · TAE40122 e-Portfolio</title>
+<meta name="description" content="Professional e-portfolio for the TAE40122 Certificate IV in Training and Assessment, Box Hill Institute, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--teal:#0e7c86;--sand:#f6f1e9;--paper:#fffdf9;--line:#e3dccf;--muted:#5d6472;--gold:#c9973b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--teal)}h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:60px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-family:Fraunces,serif;font-weight:700;margin-right:auto}nav a{text-decoration:none;color:var(--ink);font-size:14px}nav a:hover{color:var(--teal)}
+.hero{background:var(--ink);color:#fff;padding:96px 0 80px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--teal),transparent 70%);opacity:.55}
+.hero .eyebrow{color:var(--gold)}.hero h1{font-size:clamp(38px,6vw,64px);max-width:760px}
+.hero p.lead{font-size:19px;max-width:640px;color:#d7dcea;margin:20px 0 32px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal);margin:0 0 10px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 16px;font-size:14px}.hero .btn.ghost{color:#fff;border-color:#ffffff55}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;position:relative;z-index:1}.stats b{display:block;font-family:Fraunces,serif;font-size:34px}.stats span{color:#b9c1d6;font-size:14px}
+.notice{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:18px 22px;margin:-28px auto 0;position:relative;z-index:2;max-width:1072px;box-shadow:0 10px 30px #14213d14}
+section.block{padding:84px 0}section.block h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}.muted{color:var(--muted)}
+.vg{margin-top:44px}.vg h3{font-size:24px}.small{font-size:14px;margin:6px 0 0}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:20px}
+.vc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vc:hover,.vc:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #14213d1f;border-color:var(--teal)}
+.th{position:relative;display:block;aspect-ratio:16/9}.th>svg{width:100%;height:100%;display:block}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;opacity:.88;transition:.2s}.play svg{width:24px;margin-left:3px}.vc:hover .play{background:var(--teal);opacity:1;transform:scale(1.06)}
+.lock{position:absolute;right:10px;top:10px;font-size:11px;font-weight:600;background:#fffdf9e6;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink)}
+.vt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}.vt strong{font-family:Fraunces,serif;font-size:19px;font-weight:700}.vt span{color:var(--muted);font-size:14px;line-height:1.45}
+dialog.lb{border:0;padding:0;border-radius:16px;width:min(960px,94vw);background:var(--ink);color:#fff}dialog.lb::backdrop{background:#0b1222cc}
+.lb .bar{display:flex;align-items:center;gap:12px;padding:12px 16px}.lb .bar strong{flex:1;font-size:15px}.lb .bar a{color:#fff;font-size:14px}.lb .bar button{all:unset;cursor:pointer;font-size:24px;line-height:1;padding:2px 8px}
+.lb .frame{aspect-ratio:16/9;background:#000}.lb iframe{width:100%;height:100%;border:0;display:block}.lb p{margin:0;padding:10px 16px 14px;font-size:13px;color:#b9c1d6}
+.phil{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:20px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}.card h3{font-size:21px;margin-bottom:10px}.card p{margin:0 0 12px;font-size:15px}
+.sand{background:var(--sand)}
+.cluster{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;margin-top:26px}
+.cl-head{display:flex;gap:20px;align-items:flex-start}.cl-head>div{flex:1}.cl-num{font-family:Fraunces,serif;font-size:42px;color:var(--gold);line-height:1}
+.cl-head h3{font-size:25px}.units{margin:6px 0 0;color:var(--muted);font-size:14px}
+ul.ev{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+ul.ev li{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ul.ev strong{display:block;font-size:15px;font-weight:600}ul.ev small{color:var(--muted);font-size:12.5px}ul.ev a{white-space:nowrap;font-weight:600;font-size:14px;text-decoration:none}
+.fig{margin:24px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.fig img{display:block;width:100%;height:auto}.fig figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}.fig figcaption strong{color:var(--ink)}
+.refls{margin-top:18px}details.refl{border-top:1px solid var(--line);padding:12px 0}details.refl summary{cursor:pointer;font-weight:600;color:var(--teal)}details.refl p{font-size:15px;margin:10px 0 0;max-width:820px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}.res a{text-decoration:none;color:inherit}.res .card:hover{border-color:var(--teal)}
+footer{background:var(--ink);color:#b9c1d6;padding:40px 0;font-size:14px}footer a{color:#fff}
+@media(max-width:640px){.phil{grid-template-columns:1fr}.cl-head{flex-wrap:wrap}.notice{margin:16px}}
+</style></head><body>
+<nav><div class="wrap"><span class="brand">O. Dawoud · TAE40122</span><a href="#philosophy">Philosophy</a><a href="#clusters">Clusters</a><a href="#teaching">Session recordings</a><a href="#resources">Resources</a></div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Certificate IV in Training and Assessment · Box Hill Institute · 2026</p>
+<h1>Osama Dawoud: Professional e-Portfolio</h1>
+<p class="lead">Evidence, recordings and reflections from my year completing TAE40122, from designing a training package to delivering and assessing project management training face to face, in the workplace and online.</p>
+<a class="btn" href="${U.root}" target="_blank" rel="noopener">Open the full portfolio folder ↗</a>
+<a class="btn ghost" href="${U.pdf}" target="_blank" rel="noopener" style="margin-left:10px">Portfolio document (PDF) ↗</a>
+<div class="stats"><div><b>7</b><span>units and clusters</span></div><div><b>93</b><span>submitted evidence files</span></div><div><b>9</b><span>recorded sessions</span></div><div><b>110+</b><span>course resources organised</span></div></div>
+</div></header>
+<div class="notice wrap"><strong>About access.</strong> This page is public, but the evidence and recordings open in my Box Hill Institute OneDrive and Teams and need a Box Hill sign-in. I have kept them inside the institute because they contain the names, work and images of the learners who took part in my sessions.</div>
+
+<section class="block sand" id="philosophy"><div class="wrap">
+<p class="eyebrow">Cluster 1 reflection</p><h2>My VET Trainer Philosophy</h2>
+<div class="phil">${d.phil.map(r => `<div class="card"><h3>${esc(r.q.replace(/^\d\.\d /, ''))}</h3>${r.a.map(x => `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>
+</div></section>
+
+<section class="block" id="clusters"><div class="wrap">
+<p class="eyebrow">Evidence and reflection</p><h2>Clusters and units</h2>
+<p class="muted">Each card links to the final files I submitted on StudentWeb, filed by assessment task. Open a reflection to read it.</p>
+${sections}
+</div></section>
+
+${videoSection.replace('class="block"', 'class="block sand"')}
+
+<section class="block" id="resources"><div class="wrap">
+<p class="eyebrow">Library</p><h2>Course resources and my teaching artefacts</h2>
+<div class="res">
+<a class="card" href="${U.mary}" target="_blank" rel="noopener"><h3>Course resources ↗</h3><p>Guides, templates, policies and activities shared by my trainer during the year, sorted by cluster.</p></a>
+<a class="card" href="${U.art}" target="_blank" rel="noopener"><h3>My teaching artefacts ↗</h3><p>Content I created during the course, including the VET Landscape activity, the Scavenger Hunt and my work skill session slides and delivery packs.</p></a>
+<a class="card" href="${U.art531}" target="_blank" rel="noopener"><h3>BSBPMG531 unit materials ↗</h3><p>Session slides, assessment tools, templates and completed samples for my online unit.</p></a>
+<a class="card" href="${U.rec}" target="_blank" rel="noopener"><h3>Recordings folder ↗</h3><p>All nine session recordings in one folder.</p></a>
+</div></div></section>
+<footer><div class="wrap">Osama Dawoud · Student s10186097 · TAE40122 Certificate IV in Training and Assessment, Box Hill Institute, 2026. Evidence links and recordings require a Box Hill Institute account.</div></footer>
+<dialog class="lb" id="lb"><div class="bar"><strong id="lbt"></strong><a id="lbo" href="#" target="_blank" rel="noopener">Open in OneDrive ↗</a><button id="lbx" aria-label="Close">×</button></div><div class="frame"><iframe id="lbf" title="Session recording" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p>Sign in with your Box Hill Institute account to watch. If the player does not load, your browser may be blocking sign-in inside the page: use "Open in OneDrive".</p></dialog>
+<script>
+const lb=document.getElementById('lb'),f=document.getElementById('lbf');
+document.querySelectorAll('.vc').forEach(b=>b.addEventListener('click',()=>{document.getElementById('lbt').textContent=b.dataset.title;document.getElementById('lbo').href=b.dataset.link;f.src=b.dataset.embed;if(lb.showModal)lb.showModal();else window.open(b.dataset.link,'_blank');}));
+const close=()=>{lb.close();f.src='about:blank';};document.getElementById('lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close();});lb.addEventListener('cancel',()=>{f.src='about:blank';});
+</script>
+</body></html>`;
+fs.writeFileSync(__dirname + '/index.html', html);
+console.log('written', html.length);
